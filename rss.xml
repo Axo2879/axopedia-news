@@ -1,1 +1,8 @@
-
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Axopedia News</title>
+    <description>Automatische Axolotl Nachrichten</description>
+    <link>https://DEINNAME.github.io/axopedia-news</link>
+  </channel>
+</rss>

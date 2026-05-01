@@ -1,1 +1,34 @@
+name: Generate Axopedia News
 
+on:
+  schedule:
+    - cron: "0 8 * * *"  # jeden Tag um 08:00
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install OpenAI
+        run: pip install openai
+
+      - name: Run script
+        run: python generate.py
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      - name: Commit changes
+        run: |
+          git config user.name "bot"
+          git config user.email "bot@example.com"
+          git add rss.xml
+          git commit -m "New Axopedia News"
+          git push
